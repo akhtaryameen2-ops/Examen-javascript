@@ -34,7 +34,7 @@ function afficherJeux() {
         `
     })
 
-      document.querySelector("#compteur").textContent = "Nombre de jeux : " + gaming.nombreJeux();
+      document.querySelector("#compteur").textContent =  gaming.nombreJeux();
 
 }
 afficherJeux();
