@@ -18,18 +18,16 @@ boutique.ajouterjeu(elden);
 function afficherJeux() {
     const zone = document.querySelector("#liste-jeux");
     zone.innerHTML = "";
-    cinema.afficherFilm().forEach((film, index)=> {
+    boutique.afficherJeux().forEach((jeux, index)=> {
         zone.innerHTML += `
         <div class="carte">
-        <h2>${film.titre}</h2>
-        <p>Durée : ${film.duree} min</p>
-        <p>Prix : ${film.prix}€ → ${calculerPromo(film.prix)}€</p>
-        <p>Genre : ${film.genre}</p>
-        <p>${verifierDuree(film.duree)}</p>
+        <h2>${jeux.nom}</h2>
+        <p>Prix : ${jeux.prix}€ → ${calculerReduction(jeux.prix)}€</p>
+        <p>Genre : ${jeux.categorie}</p>
         <button onclick="supprimerEtAfficher(${index})">Supprimer</button>
       </div>
         `
     })
-      document.querySelector("#compteur").textContent = "Nombre de films : " + cinema.nombreFilms();
+      document.querySelector("#compteur").textContent = "Nombre de jux : " + cinema.nombreFilms();
 
 }
