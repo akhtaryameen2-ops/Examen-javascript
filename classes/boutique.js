@@ -7,6 +7,7 @@ export class boutique {
     }
     supprimerJeu(index){
         this.jeux.splice(index,1);
+        afficherJeux();
     }
     afficherJeux(){
         return this.jeux

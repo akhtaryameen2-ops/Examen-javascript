@@ -7,36 +7,39 @@ import { minecraft } from "../data/jeux.js";
 import { ea } from "../data/jeux.js";
 import { elden } from "../data/jeux.js";
 
-
 let gaming = new boutique();
 gaming.ajouterjeu(gta);
 gaming.ajouterjeu(minecraft);
 gaming.ajouterjeu(ea);
 gaming.ajouterjeu(elden);
 
-function supprimerEtAfficher(index) {
+function supprimerJeu(index) {
   gaming.supprimerJeu(index);
-  affichageFilm();
+  afficherJeux();
 }
-
+window.supprimerJeu = supprimerJeu;
 
 function afficherJeux() {
-    const zone = document.querySelector("#liste-jeux");
-    zone.innerHTML = "";
-    gaming.afficherJeux().forEach((jeux, index)=> {
-        zone.innerHTML += `
+  const zone = document.querySelector("#liste-jeux");
+  zone.innerHTML = "";
+  gaming.afficherJeux().forEach((jeux, index) => {
+    zone.innerHTML += `
         <div class="carte">
         <h2>${jeux.nom}</h2>
         <p>Prix : ${jeux.prix}€ → ${calculerReduction(jeux.prix)}€</p>
         <p> ${verifierPrix(jeux.prix)}</p>
         <p>Categorie : ${jeux.categorie}</p>
-        <button onclick="supprimerEtAfficher(${index})">Supprimer</button>
+        <button class="btn-supprimer" data-index="${index}">Supprimer</button>
       </div>
-        `
-    })
-
-      document.querySelector("#compteur").textContent =  gaming.nombreJeux();
-
+        `;
+  });
+  document.querySelectorAll(".btn-supprimer").forEach(btn => {
+  btn.addEventListener("click", () => {
+    gaming.supprimerJeu(this.index);
+    afficherJeux();
+  });
+});
+  document.querySelector("#compteur").textContent = gaming.nombreJeux();
 }
 afficherJeux();
 
@@ -47,8 +50,9 @@ document.querySelector("#form-ajout").addEventListener("submit", (event) => {
   const prix = Number(document.querySelector("#prix").value);
   const categorie = document.querySelector("#categorie").value;
 
-  if (titre === ""  || !prix) {
-    document.querySelector("#message-erreur").textContent = "Remplis tous les champs";
+  if (titre === "" || !prix) {
+    document.querySelector("#message-erreur").textContent =
+      "Remplis tous les champs";
     return;
   }
 
