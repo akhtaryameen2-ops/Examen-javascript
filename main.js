@@ -29,7 +29,7 @@ function afficherJeux() {
         <p>Prix : ${jeux.prix}€ → ${calculerReduction(jeux.prix)}€</p>
         <p> ${verifierPrix(jeux.prix)}</p>
         <p>Categorie : ${jeux.categorie}</p>
-        <button onclick="supprimerJeu(${index})">Supprimer</button>
+        <button onclick="supprimerEtAfficher(${index})">Supprimer</button>
       </div>
         `
     })
@@ -54,4 +54,13 @@ document.querySelector("#form-ajout").addEventListener("submit", (event) => {
   gaming.ajouterjeu(new Jeu(titre, prix, categorie));
   afficherJeux();
   document.querySelector("#form-ajout").reset();
+});
+
+document.querySelector("#btn-longs").addEventListener("click", () => {
+  const cartes = document.querySelectorAll(".carte");
+  cartes.forEach((carte, index) => {
+    if (gaming.afficherJeux()[index].prix > 60) {
+      carte.classList.add("film-long");
+    }
+  });
 });
