@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <h1>Ma boutique gaming</h1>
@@ -11,17 +12,17 @@
     <form action="">
         <input type="text" placeholder="Nom du jeu">
         <input type="number" placeholder="Prix">
-        <select id="genre">
-        <option value="genre">Action</option>
-        <option value="genre">RPG</option>
-        <option value="genre">Sport</option>
-        <option value="genre">Survie</option>
+        <select id="categorie">
+        <option value="categorie">Action</option>
+        <option value="categorie">RPG</option>
+        <option value="categorie">Sport</option>
+        <option value="categorie">Survie</option>
       </select>
       <button type="submit">Ajouter un jeu</button>
     </form>
     <div id="liste-jeux"></div>
 
     <p>Nombre de jeu : <span id="compteur">0</span></p>
-
+<script type="module" src="./main.js"></script>
 </body>
 </html>

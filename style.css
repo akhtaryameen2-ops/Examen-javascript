@@ -1,0 +1,61 @@
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f4f4;
+  color: #222;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px;
+}
+h1 {
+  text-align: center;
+}
+
+form{
+  background: #fff;
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: end;
+}
+input, select {
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  margin-top: 4px;
+}
+button {
+  padding: 10px 15px;
+  border: none;
+  border-radius: 5px;
+  background: #1a73e8;
+  color: #fff;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #1557b0;
+}
+#liste-jeux {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.carte {
+  background: #fff;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  padding: 15px;
+  width: 220px;
+}
+.carte button {
+  background: #d93025;
+  margin-top: 10px;
+}
+
+.carte button:hover {
+  background: #a50e0e;
+}
