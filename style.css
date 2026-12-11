@@ -62,3 +62,7 @@ button:hover {
 .carte button:hover {
   background: #a50e0e;
 }
+#message-erreur{
+    color: red;
+    
+}
