@@ -16,8 +16,9 @@ gaming.ajouterjeu(elden);
 
 function supprimerEtAfficher(index) {
   gaming.supprimerJeu(index);
-afficherJeux();
+  affichageFilm();
 }
+
 
 function afficherJeux() {
     const zone = document.querySelector("#liste-jeux");
