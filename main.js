@@ -35,7 +35,7 @@ function afficherJeux() {
   });
   document.querySelectorAll(".btn-supprimer").forEach(btn => {
   btn.addEventListener("click", () => {
-    gaming.supprimerJeu(this.index);
+    gaming.supprimerJeu(btn.index);
     afficherJeux();
   });
 });
