@@ -10,7 +10,7 @@ h1 {
   text-align: center;
 }
 
-form{
+form, #filtres{
   background: #fff;
   padding: 15px;
   border-radius: 8px;
