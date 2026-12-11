@@ -14,6 +14,10 @@ gaming.ajouterjeu(minecraft);
 gaming.ajouterjeu(ea);
 gaming.ajouterjeu(elden);
 
+function supprimerEtAfficher(index) {
+  gaming.supprimerJeu(index);
+afficherJeux()
+}
 
 function afficherJeux() {
     const zone = document.querySelector("#liste-jeux");
@@ -23,8 +27,9 @@ function afficherJeux() {
         <div class="carte">
         <h2>${jeux.nom}</h2>
         <p>Prix : ${jeux.prix}€ → ${calculerReduction(jeux.prix)}€</p>
+        <p> ${verifierPrix(jeux.prix)}</p>
         <p>Categorie : ${jeux.categorie}</p>
-        <button onclick="supprimerEtAfficher(${index})">Supprimer</button>
+        <button onclick="supprimerJeu(${index})">Supprimer</button>
       </div>
         `
     })
@@ -33,3 +38,20 @@ function afficherJeux() {
 
 }
 afficherJeux();
+
+document.querySelector("#form-ajout").addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  const titre = document.querySelector("#nom").value;
+  const prix = Number(document.querySelector("#prix").value);
+  const categorie = document.querySelector("#categorie").value;
+
+  if (titre === ""  || !prix) {
+    document.querySelector("#message-erreur").textContent = "Remplis tous les champs";
+    return;
+  }
+
+  gaming.ajouterjeu(new Jeu(titre, prix, categorie));
+  afficherJeux();
+  document.querySelector("#form-ajout").reset();
+});

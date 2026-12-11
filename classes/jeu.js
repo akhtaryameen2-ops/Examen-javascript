@@ -5,6 +5,6 @@ export class Jeu {
         this.categorie = categorie
     }
     afficher(){
-        return this.nom+" - "+this.prix+"$ - "+this.categorie
+        return this.nom+" - "+this.prix+"€ - "+this.categorie
     }
 }
