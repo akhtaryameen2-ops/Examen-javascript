@@ -16,7 +16,7 @@ gaming.ajouterjeu(elden);
 
 function supprimerEtAfficher(index) {
   gaming.supprimerJeu(index);
-afficherJeux()
+afficherJeux();
 }
 
 function afficherJeux() {
@@ -60,7 +60,7 @@ document.querySelector("#btn-longs").addEventListener("click", () => {
   const cartes = document.querySelectorAll(".carte");
   cartes.forEach((carte, index) => {
     if (gaming.afficherJeux()[index].prix > 60) {
-      carte.classList.add("film-long");
+      carte.classList.add("jeu-chere");
     }
   });
 });
